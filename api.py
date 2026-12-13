@@ -12,12 +12,30 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 import config
-from src import store
+from src import index as idx
+from src.chunk import chunk_structure_merged
+from src.parse import parse
 from src.qa import answer, make_client
 from src.retrieve import Retriever
 
 app = FastAPI(title="企业制度问答助手", version="0.1.0")
 
+
+def _ensure_index() -> None:
+    """无状态部署（如 Render 免费实例）磁盘是临时的：索引不在就现场重建。
+
+    20 份文档 / 56 块，编码约 30 秒，可以接受；比把向量文件提交进仓库干净。
+    """
+    if idx.chunks_cache("merged").exists() and config.CHROMA_DIR.exists():
+        return
+    chunks = []
+    for p in sorted(config.DOCS_DIR.glob("*.md")):
+        chunks += chunk_structure_merged(parse(p), p.name)
+    idx.build(chunks, "merged")
+    print(f"[startup] 索引已重建：{len(chunks)} 块")
+
+
+_ensure_index()
 _retriever = Retriever("merged")
 _client = make_client()
 
