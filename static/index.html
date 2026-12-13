@@ -53,7 +53,11 @@
   .chat-head h2{font-size:16px;font-weight:600;color:var(--ink);margin:0}
   .chat-head .hint{font-size:13px;color:var(--muted)}
   .history{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:16px}
-  .empty{color:var(--muted);font-size:13px;line-height:1.9;text-align:center;margin:auto 0}
+  .empty{color:var(--muted);font-size:13px;line-height:1.9;text-align:center;margin:auto 0;padding:0 12px}
+  .empty .ico{width:44px;height:44px;margin:0 auto 12px;border-radius:12px;background:var(--brand-weak);
+    display:grid;place-items:center;color:var(--brand)}
+  .empty .t{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+  .empty .s{font-size:13px;color:var(--muted);line-height:1.8}
   .msg-q{display:flex;gap:8px;align-items:flex-start}
   .msg-q .qmark{width:22px;height:22px;border-radius:6px;background:var(--brand-weak);color:var(--brand);
     display:grid;place-items:center;font-size:11px;font-weight:600;flex:none;margin-top:1px}
@@ -67,23 +71,36 @@
   .body-text strong{color:var(--ink);font-weight:600}
   .cites{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
   .cites .t{font-size:12px;color:var(--muted);margin-bottom:6px}
-  .cite{font-size:13px;color:var(--body);background:#f7f8fa;border:1px solid var(--line);
-    border-radius:8px;padding:6px 9px;margin-bottom:5px}
-  .cite b{color:var(--ink);font-weight:600}
+  .cite-list{display:flex;flex-wrap:wrap;gap:6px}
+  .cite-chip{position:relative;font-size:12px;color:var(--brand);background:#f2f6ff;border-radius:6px;
+    padding:3px 8px;cursor:pointer;transition:background .15s ease;white-space:nowrap}
+  .cite-chip:hover{background:#e0edff}
+  .cite-chip::after{content:attr(data-preview);position:absolute;left:0;top:calc(100% + 6px);z-index:30;
+    width:300px;padding:8px 10px;background:#1d2129;color:#fff;font-size:12px;line-height:1.6;
+    border-radius:8px;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s ease;
+    box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .cite-chip:hover::after{opacity:1}
   .guard{font-size:12px;color:var(--muted);margin-top:8px}
 
   .quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px 0;border-top:1px solid var(--line)}
-  .chip{font-size:12px;color:var(--body);background:#f7f8fa;border:1px solid var(--line);
-    border-radius:6px;padding:4px 10px;cursor:pointer}
-  .chip:hover{color:var(--brand);border-color:#91caff;background:var(--brand-weak)}
+  .chip{font-size:12.5px;color:var(--brand);background:#f2f6ff;border:0;
+    border-radius:6px;padding:5px 10px;cursor:pointer;transition:background .15s ease}
+  .chip:hover{background:#e0edff}
   .composer{display:flex;gap:8px;padding:10px 14px 14px;align-items:flex-end}
-  textarea{flex:1;min-height:44px;max-height:110px;resize:none;padding:10px 12px;font-size:14px;line-height:1.5;
+  .input-wrap{position:relative;flex:1;display:flex}
+  .input-wrap .kbd{position:absolute;right:10px;bottom:8px;font-size:11px;color:#c0c4cc;pointer-events:none}
+  textarea{flex:1;width:100%;min-height:44px;max-height:110px;resize:none;padding:10px 12px;font-size:14px;line-height:1.5;
     color:var(--ink);background:#f7f8fa;border:1px solid var(--line);border-radius:var(--r);outline:none;font-family:inherit}
   textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(22,119,255,.10);background:#fff}
   .btn{padding:10px 18px;font-size:14px;font-weight:600;color:#fff;background:var(--brand);border:0;
-    border-radius:var(--r);cursor:pointer;white-space:nowrap}
+    border-radius:var(--r);cursor:pointer;white-space:nowrap;transition:background .2s ease,opacity .2s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:86px}
   .btn:hover{background:#0e5fd8}
-  .btn:disabled{opacity:.5;cursor:default}
+  .btn:disabled{opacity:.6;cursor:default;background:#94bfff}
+  .btn .spin{width:12px;height:12px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;
+    border-radius:50%;animation:spin .8s linear infinite;display:none}
+  .btn.loading .spin{display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
 
   /* 右栏 */
   .trace-head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line)}
@@ -162,12 +179,25 @@
     <div class="card chat">
       <div class="chat-head"><h2>对话</h2><span class="hint">Enter 发送 · Shift+Enter 换行</span></div>
       <div class="history" id="history">
-        <div class="empty" id="empty">还没有提问。<br />试试点下面的问题，右边会实时显示它走到了哪一步。</div>
+        <div class="empty" id="empty">
+          <div class="ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/>
+              <path d="M8 8h8M8 12h6"/>
+            </svg>
+          </div>
+          <div class="t">输入制度相关问题</div>
+          <div class="s">系统会通过 RAG 检索知识库，<br />并在右侧展示完整的执行链路。</div>
+        </div>
       </div>
       <div class="quick" id="chips"></div>
       <div class="composer">
-        <textarea id="q" placeholder="问一个制度问题，例如：出差住宿标准多少？"></textarea>
-        <button class="btn" id="go">提问</button>
+        <div class="input-wrap">
+          <textarea id="q" placeholder="问一个制度问题，例如：出差住宿标准多少？"></textarea>
+          <span class="kbd">Enter 发送</span>
+        </div>
+        <button class="btn" id="go"><span class="spin"></span><span id="goText">提问</span></button>
       </div>
     </div>
 
@@ -297,10 +327,17 @@ function addAnswer(d){
   const el = document.createElement("div");
   el.className = "msg-a";
   const tag = d.refused ? `<span class="pill no">拒答</span>` : `<span class="pill ok">已命中</span>`;
-  const cites = (d.citations || []).map(c => `<div class="cite"><b>《${esc(c.doc)}》</b>${esc(c.section || "")}</div>`).join("");
+  const shortSec = (s) => {
+    const parts = String(s || "").split(" > ");
+    return parts[parts.length - 1] || "";
+  };
+  const cites = (d.citations || []).map(c => {
+    const label = esc(String(c.doc || "").replace(/\.(md|markdown|docx|pdf)$/i, "")) + (shortSec(c.section) ? " · " + esc(shortSec(c.section)) : "");
+    return `<span class="cite-chip" data-preview="${esc(c.text || "")}">${label}</span>`;
+  }).join("");
   el.innerHTML = `<div class="tagline">${tag}</div>
     <div class="body-text">${md(d.answer)}</div>
-    ${cites ? `<div class="cites"><div class="t">引用来源</div>${cites}</div>` : ""}
+    ${cites ? `<div class="cites"><div class="t">引用来源</div><div class="cite-list">${cites}</div></div>` : ""}
     <div class="guard">护栏：${esc(d.guard)}</div>`;
   $("history").appendChild(el);
   $("history").scrollTop = $("history").scrollHeight;
@@ -314,7 +351,7 @@ function ask(){
   $("empty").style.display = "none";
   resetCanvas();
   addQuestion(q);
-  $("go").disabled = true; $("go").textContent = "执行中…";
+  $("go").disabled = true; $("go").classList.add("loading"); $("goText").textContent = "执行中";
 
   const pending = document.createElement("div");
   pending.className = "msg-a";
@@ -339,13 +376,13 @@ function ask(){
       ["generate","answer"].forEach(s => { const n = $("n-" + s); if (n) n.dataset.state = "skip"; });
     }
     es.close(); es = null;
-    $("go").disabled = false; $("go").textContent = "提问";
+    $("go").disabled = false; $("go").classList.remove("loading"); $("goText").textContent = "提问";
     loadStats();
   });
   es.addEventListener("error", () => {
     if (es) { es.close(); es = null; }
     pending.remove();
-    $("go").disabled = false; $("go").textContent = "提问";
+    $("go").disabled = false; $("go").classList.remove("loading"); $("goText").textContent = "提问";
     setState("连接中断", "idle"); $("live").classList.remove("on");
   });
 }

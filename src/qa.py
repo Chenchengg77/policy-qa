@@ -72,7 +72,14 @@ def _pick_citations(hits: list[dict], limit: int = 3) -> list[dict]:
     for h in hits:
         score = float(h.get("rerank_score", h.get("score", 1.0)) or 0)
         if score >= thr:
-            out.append({"doc": h["doc"], "section": h["section"], "chunk_id": h["chunk_id"]})
+            out.append(
+                {
+                    "doc": h["doc"],
+                    "section": h["section"],
+                    "chunk_id": h["chunk_id"],
+                    "text": h["text"][:180],
+                }
+            )
         if len(out) >= limit:
             break
     return out
