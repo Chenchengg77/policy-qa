@@ -92,3 +92,36 @@ def chunk_semantic(
         if len(body) > 20:
             out.append(_mk(body, doc, "", i))
     return out
+
+def chunk_structure_merged(
+    text: str, doc: str = "", min_chars: int = 150, max_chars: int = 600
+) -> list[dict]:
+    """B+. 结构切分 + 小块合并：按标题切完后，把过短的相邻节合并到目标长度。
+
+    纯结构切分在 Markdown 上会切出大量 30~50 字的碎块（每节一块），
+    块太小会让「命中后上下文不足」；合并到 150~600 字是常见的折中。
+    """
+    base = chunk_structure(text, doc)
+    out: list[dict] = []
+    buf: list[dict] = []
+
+    def flush() -> None:
+        nonlocal buf
+        if not buf:
+            return
+        body = "\n\n".join(c["text"] for c in buf)
+        section = buf[0]["section"]
+        if len(buf) > 1:
+            section = f"{section} 等 {len(buf)} 节"
+        out.append(_mk(body, doc, section, len(out)))
+        buf = []
+
+    for c in base:
+        cur_len = sum(len(x["text"]) for x in buf)
+        if buf and cur_len + len(c["text"]) > max_chars:
+            flush()
+        buf.append(c)
+        if sum(len(x["text"]) for x in buf) >= min_chars:
+            flush()
+    flush()
+    return out
