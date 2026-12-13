@@ -10,7 +10,7 @@ from pathlib import Path
 import json
 import time
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel
@@ -171,3 +171,43 @@ def ask_stream(question: str):
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+def _ingest(name: str, data: bytes) -> dict:
+    """同步入库：落盘 -> 全量重建索引（耗时 20~40s，必须放线程池）。"""
+    dst = config.DOCS_DIR / name
+    dst.write_bytes(data)
+    try:
+        text = parse(dst)
+        if len(text.strip()) < 50:
+            raise ValueError("内容太少")
+        all_chunks = []
+        for f in sorted(config.DOCS_DIR.glob("*.*")):
+            if f.suffix.lower() in (".md", ".markdown", ".docx", ".pdf"):
+                all_chunks += chunk_structure_merged(parse(f), f.name)
+        total = idx.build(all_chunks, "merged")
+    except Exception as e:  # noqa: BLE001
+        dst.unlink(missing_ok=True)
+        raise ValueError(str(e)) from e
+    return {"total_chunks": total}
+
+
+@app.post("/api/upload")
+async def upload(file: UploadFile = File(...)) -> dict:
+    """上传制度文档（.md/.docx/.pdf）→ 落盘 → 重建索引。"""
+    name = (file.filename or "").strip()
+    suffix = Path(name).suffix.lower()
+    if suffix not in (".md", ".markdown", ".docx", ".pdf"):
+        raise HTTPException(400, "只支持 .md / .docx / .pdf")
+    if "/" in name or "\\" in name:
+        raise HTTPException(400, "文件名不合法")
+
+    data = await file.read()
+    try:
+        result = await run_in_threadpool(_ingest, name, data)
+    except ValueError as e:
+        raise HTTPException(400, f"文档解析失败：{e}") from e
+
+    global _retriever
+    _retriever = Retriever("merged")
+    return {"name": name, **result}

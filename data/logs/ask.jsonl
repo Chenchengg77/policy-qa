@@ -2,3 +2,6 @@
 {"ts": 1797187490.6502204, "question": "出差住宿标准多少", "refused": false, "guard": "rerank 0.817", "doc": "差旅管理办法.md", "section": "差旅管理办法 > 第二章 住宿标准（合并 3 节）"}
 {"ts": 1797187841.5133574, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.097", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
 {"ts": 1797187902.6354403, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.100", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
+{"ts": 1797188019.273481, "question": "出差住宿标准多少", "refused": false, "guard": "rerank 0.818", "doc": "差旅管理办法.md", "section": "差旅管理办法 > 第二章 住宿标准（合并 3 节）"}
+{"ts": 1797188253.561967, "question": "加班有加班费吗", "refused": false, "guard": "rerank 0.616", "doc": "加班与调休.md", "section": "加班与调休管理制度 > 第二章 加班补偿（合并 3 节）"}
+{"ts": 1797188367.2541306, "question": "远程办公每周最多几天", "refused": false, "guard": "rerank 0.979", "doc": "远程办公管理办法.md", "section": "远程办公管理办法 > 第二章 申请与审批（合并 2 节）"}
