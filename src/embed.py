@@ -62,3 +62,26 @@ def cosine(a: list[float], b: list[float]) -> float:
     if sa == 0 or sb == 0:
         return 0.0
     return sum(x * y for x, y in zip(a, b)) / (sa * sb)
+
+def rerank(query: str, docs: list[dict], top_n: int = 5) -> list[dict] | None:
+    """交叉编码器重排：把 query 和文档一起喂给模型打分。失败返回 None（调用方降级）。"""
+    if not docs or not enabled():
+        return None
+    try:
+        data = _post(
+            f"{config.EMBEDDING_BASE_URL}/rerank",
+            {
+                "model": config.RERANK_MODEL,
+                "query": query,
+                "documents": [d["text"] for d in docs],
+                "top_n": top_n,
+            },
+        )
+    except Exception:  # noqa: BLE001
+        return None
+    out = []
+    for r in data.get("results") or []:
+        i = r.get("index")
+        if isinstance(i, int) and 0 <= i < len(docs):
+            out.append({**docs[i], "rerank_score": round(float(r.get("relevance_score", 0)), 4)})
+    return out or None

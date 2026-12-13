@@ -104,6 +104,7 @@ def chunk_structure_merged(
     base = chunk_structure(text, doc)
     out: list[dict] = []
     buf: list[dict] = []
+    cur_chapter = ""
 
     def flush() -> None:
         nonlocal buf
@@ -118,6 +119,11 @@ def chunk_structure_merged(
         buf = []
 
     for c in base:
+        chapter = " > ".join(c["section"].split(" > ")[:2])
+        # 跨章不合并：一章讲一件事，混在一起会让检索命中错的章节
+        if buf and chapter != cur_chapter:
+            flush()
+        cur_chapter = chapter
         cur_len = sum(len(x["text"]) for x in buf)
         if buf and cur_len + len(c["text"]) > max_chars:
             flush()
