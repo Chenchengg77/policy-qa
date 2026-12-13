@@ -112,7 +112,8 @@ def chunk_structure_merged(
         body = "\n\n".join(c["text"] for c in buf)
         section = buf[0]["section"]
         if len(buf) > 1:
-            section = f"{section} 等 {len(buf)} 节"
+            chapter = " > ".join(section.split(" > ")[:2]) if " > " in section else section
+            section = f"{chapter}（合并 {len(buf)} 节）"
         out.append(_mk(body, doc, section, len(out)))
         buf = []
 
