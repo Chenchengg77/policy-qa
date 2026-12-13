@@ -4,7 +4,7 @@ from __future__ import annotations
 from openai import OpenAI
 
 import config
-from src.guard import REFUSAL, check_scope
+from src.guard import REFUSAL, RERANK_MIN, check_scope
 from src.retrieve import Retriever
 
 SYSTEM = """你是公司制度助手。回答规则：
@@ -51,7 +51,7 @@ def answer(question: str, retriever: Retriever, client: OpenAI | None = None, k:
     )
     return {
         "answer": resp.choices[0].message.content.strip(),
-        "citations": [{"doc": h["doc"], "section": h["section"], "chunk_id": h["chunk_id"]} for h in hits],
+        "citations": _pick_citations(hits),
         "refused": False,
         "guard": why,
         "hits": hits,
@@ -61,3 +61,18 @@ def answer(question: str, retriever: Retriever, client: OpenAI | None = None, k:
             "total_tokens": resp.usage.total_tokens,
         },
     }
+
+def _pick_citations(hits: list[dict], limit: int = 3) -> list[dict]:
+    """挑引用：相对阈值（不低于最高分的 25%），避免把无关文档挂上去。"""
+    if not hits:
+        return []
+    top = float(hits[0].get("rerank_score", hits[0].get("score", 0)) or 0)
+    thr = max(0.02, top * 0.25)
+    out = []
+    for h in hits:
+        score = float(h.get("rerank_score", h.get("score", 1.0)) or 0)
+        if score >= thr:
+            out.append({"doc": h["doc"], "section": h["section"], "chunk_id": h["chunk_id"]})
+        if len(out) >= limit:
+            break
+    return out
