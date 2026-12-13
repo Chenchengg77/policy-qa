@@ -10,3 +10,4 @@
 {"ts": 1797190959.0182626, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.098", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
 {"ts": 1797191024.1921089, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.097", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
 {"ts": 1797191025.6594486, "question": "出差住宿标准多少", "refused": false, "guard": "rerank 0.818", "doc": "差旅管理办法.md", "section": "差旅管理办法 > 第二章 住宿标准（合并 3 节）"}
+{"ts": 1797191361.7947154, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.098", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
