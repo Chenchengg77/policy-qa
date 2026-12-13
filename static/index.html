@@ -247,7 +247,7 @@ $("go").onclick = ask;
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } });
 
 function resetCanvas() {
-  const hint = \canvasHint; if (hint) hint.style.display = 'none';
+  const hint = $("canvasHint"); if (hint) hint.style.display = 'none';
   ORDER.forEach(s => {
     const n = $("n-" + s);
     if (n) { n.dataset.state = "idle"; const m = n.querySelector(".n-meta"); if (m) m.dataset.keep = m.textContent; }
@@ -290,11 +290,19 @@ function renderResult(d) {
     `<div class="cite"><b>《${esc(c.doc)}》</b>${esc(c.section || "")}</div>`).join("");
   $("answer").innerHTML = `
     ${tag}
-    <div class="body-text">${esc(d.answer)}</div>
+    <div class="body-text">${md(d.answer)}</div>
     ${cites ? `<div class="cites"><div class="t">引用来源</div>${cites}</div>` : ""}
     <div class="cites" style="border-top:0;padding-top:4px">
       <div class="t">护栏：${esc(d.guard)}</div>
     </div>`;
+}
+
+function md(s) {
+  const safe = esc(s);
+  return safe
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/^-\s+/gm, "· ")
+    .replace(/^###\s+/gm, "");
 }
 
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
@@ -307,6 +315,7 @@ function ask() {
   resetCanvas();
   $("go").disabled = true; $("go").textContent = "执行中…";
   $("answer").innerHTML = `<div class="empty-answer">正在检索并生成…</div>`;
+  const inNode = $("n-input"); if (inNode) inNode.querySelector(".n-meta").textContent = q.length > 16 ? q.slice(0, 16) + "…" : q;
 
   es = new EventSource(`/api/ask_stream?question=${encodeURIComponent(q)}`);
   es.addEventListener("stage", (e) => setStage(JSON.parse(e.data)));
