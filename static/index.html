@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>企业制度助手</title>
+<style>
+  :root {
+    --paper: #faf8f4; --ink: #14161a; --muted: #6b6a66;
+    --line: #e7e2d8; --teal: #0f766e; --warm: #fdfbf5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { margin-bottom: 28px; }
+  h1 {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin: 0 0 8px;
+  }
+  .sub { color: var(--muted); font-size: 14px; }
+  .ask-box {
+    display: flex; gap: 10px; margin: 28px 0 12px;
+  }
+  input[type=text] {
+    flex: 1; padding: 14px 16px; font-size: 15px; color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; outline: none;
+  }
+  input[type=text]:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,118,110,.08); }
+  button {
+    padding: 14px 22px; font-size: 15px; color: #fff; background: var(--teal);
+    border: 0; border-radius: 10px; cursor: pointer;
+  }
+  button:disabled { opacity: .55; cursor: default; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .chip {
+    padding: 6px 12px; font-size: 13px; color: var(--muted); background: #fff;
+    border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+  }
+  .chip:hover { color: var(--teal); border-color: var(--teal); }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px; margin-bottom: 18px;
+  }
+  .answer { white-space: pre-wrap; font-size: 15px; }
+  .refused { color: var(--muted); }
+  .cites { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .cites h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+  .cite {
+    font-size: 13px; color: #334155; background: var(--warm);
+    border: 1px solid #efe7d6; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .tag {
+    display: inline-block; padding: 2px 8px; font-size: 12px; border-radius: 999px;
+    background: #ecfdf5; color: var(--teal); border: 1px solid #bbf7d0; margin-right: 6px;
+  }
+  .tag.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .panel h3 { font-size: 15px; margin: 0 0 10px; }
+  .panel .row { font-size: 13px; color: var(--muted); padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .panel .row b { color: var(--ink); font-weight: 500; }
+  .empty { font-size: 13px; color: var(--muted); }
+  footer { margin-top: 36px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>企业制度助手</h1>
+    <div class="sub">回答有出处 · 没有就直说 · 拒答零成本</div>
+  </header>
+
+  <div class="ask-box">
+    <input id="q" type="text" placeholder="问一个制度问题，例如：出差住宿标准多少？" autocomplete="off" />
+    <button id="go">提问</button>
+  </div>
+  <div class="chips" id="chips"></div>
+
+  <div id="out"></div>
+
+  <div class="grid">
+    <div class="card panel">
+      <h3>知识库</h3>
+      <div id="docs" class="empty">加载中…</div>
+    </div>
+    <div class="card panel">
+      <h3>未命中问题（知识缺口）</h3>
+      <div id="stats" class="empty">加载中…</div>
+    </div>
+  </div>
+
+  <footer>制度文档为合成示例数据，仅用于演示。</footer>
+</div>
+
+<script>
+const EXAMPLES = [
+  "出差住宿标准多少",
+  "年假能攒到明年吗",
+  "加班有加班费吗",
+  "报销单要多久内提交"
+];
+
+const $ = (id) => document.getElementById(id);
+
+$("chips").innerHTML = EXAMPLES.map(t => `<span class="chip">${t}</span>`).join("");
+$("chips").addEventListener("click", (e) => {
+  if (e.target.classList.contains("chip")) { $("q").value = e.target.textContent; ask(); }
+});
+
+$("go").addEventListener("click", ask);
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter") ask(); });
+
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+async function ask() {
+  const q = $("q").value.trim();
+  if (!q) return;
+  $("go").disabled = true;
+  $("go").textContent = "思考中…";
+  $("out").innerHTML = `<div class="card"><div class="answer">检索并生成中…</div></div>`;
+  try {
+    const r = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || "请求失败");
+    render(d);
+    loadStats();
+  } catch (err) {
+    $("out").innerHTML = `<div class="card"><div class="answer">出错了：${esc(err.message)}</div></div>`;
+  } finally {
+    $("go").disabled = false;
+    $("go").textContent = "提问";
+  }
+}
+
+function render(d) {
+  const badge = d.refused
+    ? `<span class="tag warn">拒答</span>`
+    : `<span class="tag">已命中</span>`;
+  const cites = (d.citations || []).map(c =>
+    `<div class="cite">《${esc(c.doc)}》${esc(c.section || "")}</div>`).join("");
+  $("out").innerHTML = `
+    <div class="card">
+      <div class="answer ${d.refused ? "refused" : ""}">${esc(d.answer)}</div>
+      ${cites ? `<div class="cites"><h3>引用来源</h3>${cites}</div>` : ""}
+      <div class="meta">${badge}<span>护栏：${esc(d.guard)}</span> · <span>tokens：${d.tokens}</span></div>
+    </div>`;
+}
+
+async function loadDocs() {
+  const d = await (await fetch("/api/docs")).json();
+  $("docs").innerHTML = `<div class="row"><b>${d.total}</b> 份制度文档</div>` +
+    d.items.slice(0, 6).map(x => `<div class="row">${esc(x.name)}</div>`).join("");
+}
+
+async function loadStats() {
+  const s = await (await fetch("/api/stats")).json();
+  if (!s.total) { $("stats").textContent = "还没有提问记录"; return; }
+  $("stats").innerHTML =
+    `<div class="row">共提问 <b>${s.total}</b> 次，拒答 <b>${s.refused}</b> 次</div>` +
+    (s.missed.length
+      ? s.missed.map(m => `<div class="row">${esc(m.question)} × ${m.count}</div>`).join("")
+      : `<div class="row">暂无未命中问题</div>`);
+}
+
+loadDocs();
+loadStats();
+</script>
+</body>
+</html>
