@@ -1,0 +1,482 @@
+[
+  {
+    "question": "一线城市住宿标准多少",
+    "doc": "差旅管理办法.md",
+    "expect": "600 元/晚",
+    "answerable": true
+  },
+  {
+    "question": "出差餐补每天多少",
+    "doc": "差旅管理办法.md",
+    "expect": "100 元",
+    "answerable": true
+  },
+  {
+    "question": "跨城出行坐什么交通工具",
+    "doc": "差旅管理办法.md",
+    "expect": "高铁二等座",
+    "answerable": true
+  },
+  {
+    "question": "出差能不能带家属",
+    "doc": "差旅管理办法.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "报销单要多久内提交",
+    "doc": "报销制度.md",
+    "expect": "30 日",
+    "answerable": true
+  },
+  {
+    "question": "多少金额需要总经理审批",
+    "doc": "报销制度.md",
+    "expect": "20000 元",
+    "answerable": true
+  },
+  {
+    "question": "业务招待人均上限多少",
+    "doc": "报销制度.md",
+    "expect": "300 元",
+    "answerable": true
+  },
+  {
+    "question": "发票丢了还能报销吗",
+    "doc": "报销制度.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "年假有几天",
+    "doc": "请假与年假.md",
+    "expect": "5 天",
+    "answerable": true
+  },
+  {
+    "question": "事假全年最多几天",
+    "doc": "请假与年假.md",
+    "expect": "15 天",
+    "answerable": true
+  },
+  {
+    "question": "未休年假怎么补偿",
+    "doc": "请假与年假.md",
+    "expect": "200%",
+    "answerable": true
+  },
+  {
+    "question": "产假多少天",
+    "doc": "请假与年假.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "工作日加班几倍工资",
+    "doc": "加班与调休.md",
+    "expect": "1.5 倍",
+    "answerable": true
+  },
+  {
+    "question": "法定节假日加班怎么算",
+    "doc": "加班与调休.md",
+    "expect": "3 倍",
+    "answerable": true
+  },
+  {
+    "question": "调休要在多久内用完",
+    "doc": "加班与调休.md",
+    "expect": "3 个月",
+    "answerable": true
+  },
+  {
+    "question": "加班费可以换成调休吗",
+    "doc": "加班与调休.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "多少金额需要三家报价",
+    "doc": "采购流程.md",
+    "expect": "2000 元",
+    "answerable": true
+  },
+  {
+    "question": "预付款比例上限多少",
+    "doc": "采购流程.md",
+    "expect": "30%",
+    "answerable": true
+  },
+  {
+    "question": "付款账期是多久",
+    "doc": "采购流程.md",
+    "expect": "30 日",
+    "answerable": true
+  },
+  {
+    "question": "采购可以用个人账户付款吗",
+    "doc": "采购流程.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "用章审批要多久",
+    "doc": "用章管理.md",
+    "expect": "1 个工作日",
+    "answerable": true
+  },
+  {
+    "question": "合同盖什么章",
+    "doc": "用章管理.md",
+    "expect": "合同专用章",
+    "answerable": true
+  },
+  {
+    "question": "多少金额的合同要总经理审批",
+    "doc": "用章管理.md",
+    "expect": "50 万元",
+    "answerable": true
+  },
+  {
+    "question": "电子印章怎么申请",
+    "doc": "用章管理.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "保密期多久",
+    "doc": "保密制度.md",
+    "expect": "3 年",
+    "answerable": true
+  },
+  {
+    "question": "公司信息分几级",
+    "doc": "保密制度.md",
+    "expect": "三级",
+    "answerable": true
+  },
+  {
+    "question": "违反保密规定会怎么处理",
+    "doc": "保密制度.md",
+    "expect": "解除劳动合同",
+    "answerable": true
+  },
+  {
+    "question": "竞业限制补偿标准是多少",
+    "doc": "保密制度.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "密码多久换一次",
+    "doc": "信息安全.md",
+    "expect": "90 天",
+    "answerable": true
+  },
+  {
+    "question": "密码长度要求多少位",
+    "doc": "信息安全.md",
+    "expect": "12 位",
+    "answerable": true
+  },
+  {
+    "question": "数据分几级",
+    "doc": "信息安全.md",
+    "expect": "三级",
+    "answerable": true
+  },
+  {
+    "question": "可以带自己的电脑来上班吗",
+    "doc": "信息安全.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "每人每月办公用品额度多少",
+    "doc": "办公用品领用.md",
+    "expect": "100 元",
+    "answerable": true
+  },
+  {
+    "question": "常规用品什么时候申领",
+    "doc": "办公用品领用.md",
+    "expect": "每月 5 日",
+    "answerable": true
+  },
+  {
+    "question": "多少元以上的物品要登记",
+    "doc": "办公用品领用.md",
+    "expect": "300 元",
+    "answerable": true
+  },
+  {
+    "question": "可以申请外接显示器吗",
+    "doc": "办公用品领用.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "多少钱以上算固定资产",
+    "doc": "固定资产管理.md",
+    "expect": "5000 元",
+    "answerable": true
+  },
+  {
+    "question": "固定资产什么时候盘点",
+    "doc": "固定资产管理.md",
+    "expect": "12 月",
+    "answerable": true
+  },
+  {
+    "question": "资产报废要注意什么",
+    "doc": "固定资产管理.md",
+    "expect": "数据须彻底清除",
+    "answerable": true
+  },
+  {
+    "question": "公司资产可以借给朋友吗",
+    "doc": "固定资产管理.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "简历多久内反馈",
+    "doc": "招聘流程.md",
+    "expect": "3 个工作日",
+    "answerable": true
+  },
+  {
+    "question": "管理岗面试几轮",
+    "doc": "招聘流程.md",
+    "expect": "三轮",
+    "answerable": true
+  },
+  {
+    "question": "offer 超预算多少要总经理审批",
+    "doc": "招聘流程.md",
+    "expect": "10%",
+    "answerable": true
+  },
+  {
+    "question": "员工内推有奖励吗",
+    "doc": "招聘流程.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "考核周期是多久",
+    "doc": "绩效考核.md",
+    "expect": "季度",
+    "answerable": true
+  },
+  {
+    "question": "A 档比例上限多少",
+    "doc": "绩效考核.md",
+    "expect": "20%",
+    "answerable": true
+  },
+  {
+    "question": "连续两个季度 D 档会怎样",
+    "doc": "绩效考核.md",
+    "expect": "绩效改进计划",
+    "answerable": true
+  },
+  {
+    "question": "考核结果可以申诉吗",
+    "doc": "绩效考核.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "每年要完成多少学时培训",
+    "doc": "培训管理.md",
+    "expect": "40 学时",
+    "answerable": true
+  },
+  {
+    "question": "外部培训多少钱要签服务期",
+    "doc": "培训管理.md",
+    "expect": "5000 元",
+    "answerable": true
+  },
+  {
+    "question": "服务期是多久",
+    "doc": "培训管理.md",
+    "expect": "12 个月",
+    "answerable": true
+  },
+  {
+    "question": "可以自费参加外部培训吗",
+    "doc": "培训管理.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "生日礼金多少",
+    "doc": "员工关怀.md",
+    "expect": "200 元",
+    "answerable": true
+  },
+  {
+    "question": "体检标准是多少",
+    "doc": "员工关怀.md",
+    "expect": "800 元",
+    "answerable": true
+  },
+  {
+    "question": "结婚礼金多少",
+    "doc": "员工关怀.md",
+    "expect": "1000 元",
+    "answerable": true
+  },
+  {
+    "question": "公司有企业年金吗",
+    "doc": "员工关怀.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "每天餐补多少",
+    "doc": "食堂与班车.md",
+    "expect": "25 元",
+    "answerable": true
+  },
+  {
+    "question": "午餐几点开始",
+    "doc": "食堂与班车.md",
+    "expect": "11:30",
+    "answerable": true
+  },
+  {
+    "question": "早班车几点发车",
+    "doc": "食堂与班车.md",
+    "expect": "7:30",
+    "answerable": true
+  },
+  {
+    "question": "食堂可以带家属吗",
+    "doc": "食堂与班车.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "员工车位每月多少钱",
+    "doc": "停车管理.md",
+    "expect": "200 元",
+    "answerable": true
+  },
+  {
+    "question": "公司一共几个车位",
+    "doc": "停车管理.md",
+    "expect": "30 个",
+    "answerable": true
+  },
+  {
+    "question": "访客停车免费多久",
+    "doc": "停车管理.md",
+    "expect": "2 小时",
+    "answerable": true
+  },
+  {
+    "question": "车位可以装充电桩吗",
+    "doc": "停车管理.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "访客要提前多久登记",
+    "doc": "访客接待.md",
+    "expect": "1 个工作日",
+    "answerable": true
+  },
+  {
+    "question": "访客进出要办什么证件",
+    "doc": "访客接待.md",
+    "expect": "访客证",
+    "answerable": true
+  },
+  {
+    "question": "哪些区域禁止访客进入",
+    "doc": "访客接待.md",
+    "expect": "机房",
+    "answerable": true
+  },
+  {
+    "question": "访客可以使用会议室吗",
+    "doc": "访客接待.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "快递存放多久会退回",
+    "doc": "快递收发.md",
+    "expect": "5 个工作日",
+    "answerable": true
+  },
+  {
+    "question": "几点前交寄当天发出",
+    "doc": "快递收发.md",
+    "expect": "15:00",
+    "answerable": true
+  },
+  {
+    "question": "公务快递费用谁承担",
+    "doc": "快递收发.md",
+    "expect": "公司",
+    "answerable": true
+  },
+  {
+    "question": "可以寄私人快递吗",
+    "doc": "快递收发.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "会议室要提前多久预订",
+    "doc": "会议室预订.md",
+    "expect": "1 小时",
+    "answerable": true
+  },
+  {
+    "question": "超时多久会自动释放",
+    "doc": "会议室预订.md",
+    "expect": "15 分钟",
+    "answerable": true
+  },
+  {
+    "question": "爽约几次会被暂停预订",
+    "doc": "会议室预订.md",
+    "expect": "3 次",
+    "answerable": true
+  },
+  {
+    "question": "会议室里可以吃东西吗",
+    "doc": "会议室预订.md",
+    "expect": "",
+    "answerable": false
+  },
+  {
+    "question": "正式员工离职要提前多久",
+    "doc": "离职交接.md",
+    "expect": "30 日",
+    "answerable": true
+  },
+  {
+    "question": "试用期员工离职提前多久",
+    "doc": "离职交接.md",
+    "expect": "3 日",
+    "answerable": true
+  },
+  {
+    "question": "离职当天账号什么时候停用",
+    "doc": "离职交接.md",
+    "expect": "18:00",
+    "answerable": true
+  },
+  {
+    "question": "离职当天能拿到离职证明吗",
+    "doc": "离职交接.md",
+    "expect": "",
+    "answerable": false
+  }
+]

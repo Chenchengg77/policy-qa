@@ -4,6 +4,8 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import time
+import urllib.error
 import urllib.request
 
 import config
@@ -15,17 +17,31 @@ def enabled() -> bool:
     return bool(config.EMBEDDING_API_KEY and config.EMBEDDING_BASE_URL)
 
 
-def _post(url: str, payload: dict) -> dict:
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode(),
-        headers={
-            "Authorization": f"Bearer {config.EMBEDDING_API_KEY}",
-            "Content-Type": "application/json",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode())
+def _post(url: str, payload: dict, retries: int = 4) -> dict:
+    """POST 到 embedding/rerank 接口，遇到 429 / 5xx 指数退避重试。"""
+    last = None
+    for attempt in range(retries):
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode(),
+            headers={
+                "Authorization": f"Bearer {config.EMBEDDING_API_KEY}",
+                "Content-Type": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            last = e
+            # 只有限流和服务端错误才重试；4xx 参数错误重试没意义
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+            time.sleep(1.5 * (2**attempt))
+        except urllib.error.URLError as e:
+            last = e
+            time.sleep(1.5 * (2**attempt))
+    raise last  # type: ignore[misc]
 
 
 def _key(text: str) -> str:

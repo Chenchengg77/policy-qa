@@ -1,0 +1,242 @@
+[
+  {
+    "question": "出差去北京住酒店，一晚能报多少钱",
+    "expect": "600 元/晚",
+    "doc": "差旅管理办法.md",
+    "answerable": true
+  },
+  {
+    "question": "出去出差吃饭的钱怎么补",
+    "expect": "100 元",
+    "doc": "差旅管理办法.md",
+    "answerable": true
+  },
+  {
+    "question": "报销单据拖太久还能处理吗",
+    "expect": "30 日",
+    "doc": "报销制度.md",
+    "answerable": true
+  },
+  {
+    "question": "花大钱买东西要几个人报价",
+    "expect": "2000 元",
+    "doc": "采购流程.md",
+    "answerable": true
+  },
+  {
+    "question": "文件盖章要走谁批准",
+    "expect": "1 个工作日",
+    "doc": "用章管理.md",
+    "answerable": true
+  },
+  {
+    "question": "电脑密码用多久必须换",
+    "expect": "90 天",
+    "doc": "信息安全.md",
+    "answerable": true
+  },
+  {
+    "question": "想请一周假找谁批",
+    "expect": "部门负责人",
+    "doc": "请假与年假.md",
+    "answerable": true
+  },
+  {
+    "question": "加班到很晚第二天能补休吗",
+    "expect": "3 个月",
+    "doc": "加班与调休.md",
+    "answerable": true
+  },
+  {
+    "question": "面试完多久会给结果",
+    "expect": "3 个工作日",
+    "doc": "招聘流程.md",
+    "answerable": true
+  },
+  {
+    "question": "年底考核想评优秀难吗",
+    "expect": "20%",
+    "doc": "绩效考核.md",
+    "answerable": true
+  },
+  {
+    "question": "培训费用贵了要签协议吗",
+    "expect": "5000 元",
+    "doc": "培训管理.md",
+    "answerable": true
+  },
+  {
+    "question": "过生日公司有什么表示",
+    "expect": "200 元",
+    "doc": "员工关怀.md",
+    "answerable": true
+  },
+  {
+    "question": "中午在食堂吃饭有补贴吗",
+    "expect": "25 元",
+    "doc": "食堂与班车.md",
+    "answerable": true
+  },
+  {
+    "question": "开车上班停车费多少",
+    "expect": "200 元",
+    "doc": "停车管理.md",
+    "answerable": true
+  },
+  {
+    "question": "朋友来公司要办什么手续",
+    "expect": "1 个工作日",
+    "doc": "访客接待.md",
+    "answerable": true
+  },
+  {
+    "question": "寄合同给对方要走什么流程",
+    "expect": "15:00",
+    "doc": "快递收发.md",
+    "answerable": true
+  },
+  {
+    "question": "开会前要提前订房间吗",
+    "expect": "1 小时",
+    "doc": "会议室预订.md",
+    "answerable": true
+  },
+  {
+    "question": "辞职要提前多久说",
+    "expect": "30 日",
+    "doc": "离职交接.md",
+    "answerable": true
+  },
+  {
+    "question": "公司内部的资料能往外发吗",
+    "expect": "3 年",
+    "doc": "保密制度.md",
+    "answerable": true
+  },
+  {
+    "question": "新员工入职要准备什么材料",
+    "expect": "离职证明",
+    "doc": "招聘流程.md",
+    "answerable": true
+  },
+  {
+    "question": "今天天气怎么样",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "帮我写一首关于春天的诗",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "明天股市会涨吗",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "推荐一部电影",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "怎么用 Python 读取 CSV",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "帮我翻译一段英文",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "公司附近有什么好吃的",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "怎么申请信用卡",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "如何提高睡眠质量",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "周末去哪里玩",
+    "expect": "",
+    "answerable": true,
+    "type": "out"
+  },
+  {
+    "question": "产假多少天",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  },
+  {
+    "question": "公司有企业年金吗",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  },
+  {
+    "question": "离职当天能拿到离职证明吗",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  },
+  {
+    "question": "加班费可以换成调休吗",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  },
+  {
+    "question": "可以带自己的电脑来上班吗",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  },
+  {
+    "question": "员工内推有奖励吗",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  },
+  {
+    "question": "考核结果可以申诉吗",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  },
+  {
+    "question": "可以申请外接显示器吗",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  },
+  {
+    "question": "车位可以装充电桩吗",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  },
+  {
+    "question": "食堂可以带家属吗",
+    "expect": "",
+    "answerable": false,
+    "type": "in_domain"
+  }
+]
