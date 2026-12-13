@@ -50,3 +50,35 @@ class Retriever:
         fused = rrf_fuse([vec, bm], k=pool)
         ranked = rerank(query, fused, top_n=k)
         return ranked or fused[:k]
+
+    def search_traced(self, query: str, k: int = 5, pool: int = 20) -> tuple[list[dict], dict]:
+        """带轨迹的检索：记录每段耗时与候选数量，供可视化画布展示。"""
+        import time
+
+        t0 = time.perf_counter()
+        vec = idx.vector_search(query, self.strategy, k=pool)
+        t_vec = (time.perf_counter() - t0) * 1000
+
+        t0 = time.perf_counter()
+        bm = self.bm25.search(query, k=pool)
+        t_bm = (time.perf_counter() - t0) * 1000
+
+        fused = rrf_fuse([vec, bm], k=pool)
+
+        t0 = time.perf_counter()
+        ranked = rerank(query, fused, top_n=k)
+        t_rr = (time.perf_counter() - t0) * 1000
+
+        hits = ranked or fused[:k]
+        trace = {
+            "vec_count": len(vec),
+            "bm_count": len(bm),
+            "fused_count": len(fused),
+            "vec_ms": round(t_vec, 1),
+            "bm_ms": round(t_bm, 1),
+            "rerank_ms": round(t_rr, 1),
+            "rerank_used": bool(ranked),
+            "top_score": float(hits[0].get("rerank_score", hits[0].get("rrf_score", 0))) if hits else 0.0,
+            "docs": sorted({h["doc"] for h in hits}),
+        }
+        return hits, trace

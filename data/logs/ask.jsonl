@@ -1,6 +1,2 @@
-{"ts": 1797186230.1705337, "question": "????????", "refused": true, "guard": "rerank 0.017 < 0.06", "doc": "保密制度.md", "section": "保密管理制度 > 第二章 保密义务（合并 2 节）"}
-{"ts": 1797186263.5118072, "question": "出差住宿标准多少", "refused": false, "guard": "rerank 0.817", "doc": "差旅管理办法.md", "section": "差旅管理办法 > 第二章 住宿标准（合并 3 节）"}
-{"ts": 1797186266.0566885, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.098", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
-{"ts": 1797186267.510315, "question": "今天天气怎么样", "refused": true, "guard": "rerank 0.000 < 0.06", "doc": "食堂与班车.md", "section": "食堂与班车管理办法 > 第二章 班车（合并 2 节）"}
-{"ts": 1797186542.6551144, "question": "报销单要多久内提交", "refused": false, "guard": "rerank 0.832", "doc": "报销制度.md", "section": "费用报销管理制度 > 第二章 报销流程（合并 3 节）"}
-{"ts": 1797186545.1888924, "question": "今天天气怎么样", "refused": true, "guard": "rerank 0.000 < 0.06", "doc": "食堂与班车.md", "section": "食堂与班车管理办法 > 第二章 班车（合并 2 节）"}
+{"ts": 1797187100.6744542, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.099", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
+{"ts": 1797187490.6502204, "question": "出差住宿标准多少", "refused": false, "guard": "rerank 0.817", "doc": "差旅管理办法.md", "section": "差旅管理办法 > 第二章 住宿标准（合并 3 节）"}
