@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+chromadb
+rank_bm25
+openai
+python-docx
+pypdf
+python-multipart
+python-dotenv

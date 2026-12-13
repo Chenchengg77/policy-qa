@@ -1,0 +1,94 @@
+"""三种分块策略：固定窗口 / 结构切分 / 语义切分。
+
+每种都返回 [{text, doc, section, chunk_id}]，元数据用于生成引用。
+"""
+from __future__ import annotations
+
+import re
+
+
+def _mk(text: str, doc: str, section: str, idx: int) -> dict:
+    return {
+        "text": text.strip(),
+        "doc": doc,
+        "section": section,
+        "chunk_id": f"{doc}#{section or 'root'}#{idx}",
+    }
+
+
+def chunk_fixed(text: str, doc: str = "", size: int = 500, overlap: int = 50) -> list[dict]:
+    """A. 固定窗口切分：最朴素，作为基线。"""
+    clean = re.sub(r"\n{3,}", "\n\n", text).strip()
+    out = []
+    i = idx = 0
+    while i < len(clean):
+        out.append(_mk(clean[i:i + size], doc, "", idx))
+        idx += 1
+        i += max(1, size - overlap)
+    return [c for c in out if len(c["text"]) > 20]
+
+
+def chunk_structure(text: str, doc: str = "") -> list[dict]:
+    """B. 按 Markdown 标题层级切分：每节一块，保留章节路径。"""
+    out: list[dict] = []
+    path: list[str] = []
+    buf: list[str] = []
+    idx = 0
+
+    def flush() -> None:
+        nonlocal buf, idx
+        body = "\n".join(buf).strip()
+        if len(body) > 20:
+            out.append(_mk(body, doc, " > ".join(path), idx))
+            idx += 1
+        buf = []
+
+    for line in text.splitlines():
+        if line.startswith("# "):
+            flush()
+            path = [line[2:].strip()]
+            buf = [line]
+        elif line.startswith("## "):
+            flush()
+            path = path[:1] + [line[3:].strip()]
+            buf = [line]
+        elif line.startswith("### "):
+            flush()
+            path = path[:2] + [line[4:].strip()]
+            buf = [line]
+        else:
+            buf.append(line)
+    flush()
+    return out
+
+
+def chunk_semantic(
+    text: str, doc: str = "", target: int = 400, threshold: float = 0.72
+) -> list[dict]:
+    """C. 语义切分：句子级切分，相邻句向量相似度过低处断开，再按目标长度合并。"""
+    from src.embed import cosine, encode
+
+    sents = [s.strip() for s in re.split(r"(?<=[。！？；])", text) if s.strip()]
+    if len(sents) < 3:
+        return chunk_structure(text, doc)
+
+    vecs = encode(sents)
+    groups: list[list[str]] = []
+    cur: list[str] = [sents[0]]
+    for i in range(1, len(sents)):
+        sim = cosine(vecs[i - 1], vecs[i])
+        cur_len = sum(len(s) for s in cur)
+        if sim < threshold and cur_len >= target * 0.6:
+            groups.append(cur)
+            cur = [sents[i]]
+        else:
+            cur.append(sents[i])
+    if cur:
+        groups.append(cur)
+
+    out = []
+    for i, g in enumerate(groups):
+        body = "".join(g).strip()
+        if len(body) > 20:
+            out.append(_mk(body, doc, "", i))
+    return out
