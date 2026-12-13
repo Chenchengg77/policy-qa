@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 import config
-from src import index as idx
+from src import index as idx, store
 from src.chunk import chunk_structure_merged
 from src.parse import parse
 from src.qa import answer, make_client
