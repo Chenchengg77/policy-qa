@@ -22,3 +22,9 @@
 {"ts": 1797230114.6210892, "question": "车辆使用要提前几天申请", "refused": false, "guard": "rerank 0.923", "doc": "车辆使用管理办法.pdf", "section": ""}
 {"ts": 1797230116.4727254, "question": "超速违章罚款谁承担", "refused": false, "guard": "rerank 0.113", "doc": "差旅管理办法.md", "section": "差旅管理办法 > 第二章 住宿标准（合并 3 节）"}
 {"ts": 1797230152.7332268, "question": "车辆使用要提前几天申请", "refused": false, "guard": "rerank 0.960", "doc": "车辆使用管理办法.pdf", "section": "公司车辆使用管理办法 > 第二章 用车申请（合并 3 节）"}
+{"ts": 1797230370.3122315, "question": "车辆使用要提前几天申请", "refused": false, "guard": "rerank 0.959", "doc": "车辆使用管理办法.pdf", "section": "公司车辆使用管理办法 > 第二章 用车申请（合并 3 节）"}
+{"ts": 1797231088.4614618, "question": "加班有加班费吗", "refused": false, "guard": "rerank 0.613", "doc": "加班与调休.md", "section": "加班与调休管理制度 > 第二章 加班补偿（合并 3 节）"}
+{"ts": 1797231142.5589132, "question": "出差住宿超标了怎么处理，报销时要注意什么", "refused": false, "guard": "rerank 0.808", "doc": "差旅管理办法.md", "section": "差旅管理办法 > 第二章 住宿标准（合并 3 节）"}
+{"ts": 1797231145.0994756, "question": "车辆加油费报销有什么要求", "refused": false, "guard": "rerank 0.884", "doc": "车辆使用管理办法.pdf", "section": "公司车辆使用管理办法 > 第四章 费用管理（合并 3 节）"}
+{"ts": 1797231422.725333, "question": "食堂几点开饭", "refused": false, "guard": "rerank 0.720", "doc": "食堂与班车.md", "section": "食堂与班车管理办法 > 第一章 食堂（合并 2 节）"}
+{"ts": 1797231448.0149152, "question": "今天多少度", "refused": true, "guard": "rerank 0.000 < 0.06", "doc": "", "section": ""}
