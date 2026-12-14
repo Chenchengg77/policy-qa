@@ -429,6 +429,7 @@ function ask(){
   running = true;
   if (es) { es.close(); es = null; }
   LOG.length = 0; renderLog();
+  const logEl = $("log"); if (logEl) logEl.open = false;
   $("empty").style.display = "none";
   resetCanvas();
   const inNode = $("n-input");
@@ -457,6 +458,7 @@ function ask(){
     $("tokens").textContent = d.tokens || 0;
     $("branch").textContent = d.refused ? "拒答" : "生成";
     setState(d.refused ? "已拒答" : "完成", d.refused ? "refused" : "done");
+    autoOpenLog();
     $("live").classList.remove("on"); $("liveText").textContent = d.refused ? "已拒答" : "完成";
     if (d.refused) {
       const r = $("n-refuse"); r.dataset.state = "refused";
@@ -527,6 +529,11 @@ $("file").onchange = (e) => {
   e.target.value = "";
 };
 
+function autoOpenLog(){
+  const logEl = $("log");
+  if (logEl && LOG.length) logEl.open = true;
+}
+
 function renderLog(){
   const box = $("logList");
   if (!LOG.length) { box.textContent = "还没有执行记录"; return; }
@@ -551,6 +558,7 @@ $("reset").onclick = () => {
   $("totalMs").textContent = "—"; $("tokens").textContent = "—"; $("branch").textContent = "—";
   setState("待机", "idle"); $("live").classList.remove("on"); $("liveText").textContent = "待机";
   LOG.length = 0; renderLog();
+  const logEl = $("log"); if (logEl) logEl.open = false;
   $("q").value = ""; $("q").focus();
 };
 
