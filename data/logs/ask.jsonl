@@ -28,3 +28,4 @@
 {"ts": 1797231145.0994756, "question": "车辆加油费报销有什么要求", "refused": false, "guard": "rerank 0.884", "doc": "车辆使用管理办法.pdf", "section": "公司车辆使用管理办法 > 第四章 费用管理（合并 3 节）"}
 {"ts": 1797231422.725333, "question": "食堂几点开饭", "refused": false, "guard": "rerank 0.720", "doc": "食堂与班车.md", "section": "食堂与班车管理办法 > 第一章 食堂（合并 2 节）"}
 {"ts": 1797231448.0149152, "question": "今天多少度", "refused": true, "guard": "rerank 0.000 < 0.06", "doc": "", "section": ""}
+{"ts": 1797238006.6386294, "question": "出差住宿标准多少", "refused": false, "guard": "rerank 0.817", "doc": "差旅管理办法.md", "section": "差旅管理办法 > 第二章 住宿标准（合并 3 节）"}

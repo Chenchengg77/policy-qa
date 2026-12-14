@@ -8,6 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import json
+import threading
 import time
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -29,20 +30,51 @@ app = FastAPI(title="企业制度问答助手", version="0.1.0")
 def _ensure_index() -> None:
     """无状态部署（如 Render 免费实例）磁盘是临时的：索引不在就现场重建。
 
-    20 份文档 / 56 块，编码约 30 秒，可以接受；比把向量文件提交进仓库干净。
+    注意：重建要调 embedding API（几十秒），**不能阻塞进程启动**——
+    Render 在 60 秒内看不到端口会直接杀掉实例（表现为 x-render-routing: no-server）。
     """
     if idx.chunks_cache("merged").exists() and config.CHROMA_DIR.exists():
+        print("[startup] 复用已有索引")
         return
     chunks = []
-    for p in sorted(config.DOCS_DIR.glob("*.md")):
-        chunks += chunk_structure_merged(parse(p), p.name)
+    for p in sorted(config.DOCS_DIR.glob("*.*")):
+        if p.suffix.lower() in (".md", ".markdown", ".docx", ".pdf"):
+            chunks += chunk_structure_merged(parse(p), p.name)
     idx.build(chunks, "merged")
     print(f"[startup] 索引已重建：{len(chunks)} 块")
 
 
-_ensure_index()
-_retriever = Retriever("merged")
+_retriever: Retriever | None = None
+_index_ready = threading.Event()
+_index_error: str = ""
+
+
+def _warm_up() -> None:
+    """后台建索引：先把端口绑上，再慢慢准备知识库。"""
+    global _retriever, _index_error
+    try:
+        _ensure_index()
+        _retriever = Retriever("merged")
+        print("[startup] 索引就绪")
+    except Exception as e:  # noqa: BLE001
+        _index_error = str(e)
+        print(f"[startup] 索引重建失败：{e}")
+    finally:
+        _index_ready.set()
+
+
+threading.Thread(target=_warm_up, daemon=True).start()
+
 _client = make_client()
+
+
+def _get_retriever() -> Retriever:
+    """取检索器；索引还没好就返回 503（而不是让进程崩掉）。"""
+    if not _index_ready.wait(timeout=120):
+        raise HTTPException(503, "知识库索引正在初始化，请稍后重试")
+    if _retriever is None:
+        raise HTTPException(503, f"索引初始化失败：{_index_error or '未知原因'}")
+    return _retriever
 
 
 class AskIn(BaseModel):
@@ -57,7 +89,7 @@ def ask(body: AskIn) -> dict:
     # 防乱码污染日志：至少要有一个中文或字母数字字符
     if not any("\u4e00" <= ch <= "\u9fff" or ch.isalnum() for ch in q):
         raise HTTPException(400, "问题内容无法识别，请检查编码")
-    res = answer(q, _retriever, _client)
+    res = answer(q, _get_retriever(), _client)
     top = res["hits"][0] if res["hits"] else {}
     store.log_ask(q, res["refused"], res["guard"], top.get("doc", ""), top.get("section", ""))
     return {
@@ -118,7 +150,7 @@ def ask_stream(question: str):
         yield _sse("stage", {"stage": "input", "status": "done", "ms": 0})
 
         yield _sse("stage", {"stage": "recall", "status": "start"})
-        hits, trace = _retriever.search_traced(q, k=5)
+        hits, trace = _get_retriever().search_traced(q, k=5)
         yield _sse(
             "stage",
             {
@@ -146,7 +178,7 @@ def ask_stream(question: str):
                              "meta": ("放行 · " if ok else "拒答 · ") + why})
 
         if not ok:
-            res = answer(q, _retriever, _client)  # 命中拒答分支，零 token
+            res = answer(q, _get_retriever(), _client)  # 命中拒答分支，零 token
             yield _sse("stage", {"stage": "refuse", "status": "done", "ms": 0,
                                  "meta": "零 token 消耗"})
             yield _sse("result", {
@@ -158,7 +190,7 @@ def ask_stream(question: str):
             return
 
         yield _sse("stage", {"stage": "generate", "status": "start"})
-        res = answer(q, _retriever, _client)
+        res = answer(q, _get_retriever(), _client)
         yield _sse("stage", {"stage": "generate", "status": "done",
                              "ms": round((time.perf_counter() - t_all) * 1000),
                              "meta": f"{res['usage'].get('total_tokens', 0)} tokens"})
@@ -220,4 +252,5 @@ async def upload(file: UploadFile = File(...)) -> dict:
 
     global _retriever
     _retriever = Retriever("merged")
+    _index_ready.set()
     return {"name": name, **result}
