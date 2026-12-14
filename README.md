@@ -23,6 +23,10 @@
 
 ![上传文档](docs/screenshots/04-upload.png)
 
+**LangSmith 调用链追踪（`qa.answer` → `embed.encode` / `embed.rerank`）**：
+
+![LangSmith trace](docs/screenshots/05-langsmith.png)
+
 > 截图来自线上：<https://policy-qa-1b4s.onrender.com>（免费实例首次冷启动约 40 秒 + 索引重建约 40 秒）
 
 ## 解决什么问题
