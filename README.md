@@ -19,6 +19,10 @@
 
 ![流程日志](docs/screenshots/03-log.png)
 
+**上传制度文档（支持 md / docx / pdf，上传后自动重建索引）**：
+
+![上传文档](docs/screenshots/04-upload.png)
+
 > 截图来自线上：<https://policy-qa-1b4s.onrender.com>（免费实例首次冷启动约 40 秒 + 索引重建约 40 秒）
 
 ## 解决什么问题
