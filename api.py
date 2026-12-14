@@ -254,3 +254,14 @@ async def upload(file: UploadFile = File(...)) -> dict:
     _retriever = Retriever("merged")
     _index_ready.set()
     return {"name": name, **result}
+
+
+@app.api_route("/healthz", methods=["GET", "HEAD"])
+def healthz() -> dict:
+    """健康检查：Render 用 HEAD 探测端口，FastAPI 默认不支持 HEAD 会返回 405，
+    平台会判定实例不健康（x-render-routing: no-server）。这里显式支持。"""
+    return {
+        "ok": True,
+        "index_ready": _retriever is not None,
+        "docs_dir": str(config.DOCS_DIR),
+    }
