@@ -17,3 +17,8 @@
 {"ts": 1797229654.9668334, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.100", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
 {"ts": 1797229686.4614692, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.096", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
 {"ts": 1797229758.1302104, "question": "年假能攒到明年吗", "refused": false, "guard": "rerank 0.097", "doc": "请假与年假.md", "section": "请假与年假管理制度 > 第三章 年假使用（合并 2 节）"}
+{"ts": 1797230049.952231, "question": "车辆使用要提前几天申请", "refused": false, "guard": "rerank 0.924", "doc": "车辆使用管理办法.pdf", "section": ""}
+{"ts": 1797230051.993774, "question": "油费怎么报销", "refused": false, "guard": "rerank 0.593", "doc": "车辆使用管理办法.pdf", "section": ""}
+{"ts": 1797230114.6210892, "question": "车辆使用要提前几天申请", "refused": false, "guard": "rerank 0.923", "doc": "车辆使用管理办法.pdf", "section": ""}
+{"ts": 1797230116.4727254, "question": "超速违章罚款谁承担", "refused": false, "guard": "rerank 0.113", "doc": "差旅管理办法.md", "section": "差旅管理办法 > 第二章 住宿标准（合并 3 节）"}
+{"ts": 1797230152.7332268, "question": "车辆使用要提前几天申请", "refused": false, "guard": "rerank 0.960", "doc": "车辆使用管理办法.pdf", "section": "公司车辆使用管理办法 > 第二章 用车申请（合并 3 节）"}

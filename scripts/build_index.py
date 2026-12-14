@@ -33,7 +33,9 @@ def main() -> None:
         raise SystemExit("语义切分需要 EMBEDDING_API_KEY，请先配置 .env")
 
     chunks = []
-    for p in sorted(config.DOCS_DIR.glob("*.md")):
+    for p in sorted(config.DOCS_DIR.glob("*.*")):
+        if p.suffix.lower() not in (".md", ".markdown", ".docx", ".pdf"):
+            continue
         chunks += BUILDERS[args.strategy](parse(p), p.name)
 
     print(f"策略 {args.strategy}：{len(chunks)} 块，开始编码并写入 Chroma ...")

@@ -30,6 +30,7 @@ def chunk_fixed(text: str, doc: str = "", size: int = 500, overlap: int = 50) ->
 
 def chunk_structure(text: str, doc: str = "") -> list[dict]:
     """B. 按 Markdown 标题层级切分：每节一块，保留章节路径。"""
+    text = normalize_headings(text)
     out: list[dict] = []
     path: list[str] = []
     buf: list[str] = []
@@ -132,3 +133,30 @@ def chunk_structure_merged(
             flush()
     flush()
     return out
+
+_CHAPTER_RE = re.compile(r"^第[一二三四五六七八九十百]+章")
+_SECTION_RE = re.compile(r"^\d+\.\d+")
+
+
+def normalize_headings(text: str) -> str:
+    """PDF / 纯文本没有 Markdown 标记：按「第X章」「X.Y」补出标题层级。
+
+    不这样做的话，PDF 整篇会被当成「一段」，切块退化成 1 个巨型块。
+    """
+    if re.search(r"(?m)^#{1,3}\s", text):
+        return text
+    out: list[str] = []
+    for i, line in enumerate(text.splitlines()):
+        t = line.strip()
+        if not t:
+            out.append("")
+            continue
+        if i == 0:
+            out.append("# " + t)
+        elif _CHAPTER_RE.match(t):
+            out.append("## " + t)
+        elif _SECTION_RE.match(t):
+            out.append("### " + t)
+        else:
+            out.append(t)
+    return "\n".join(out)
