@@ -15,6 +15,10 @@
 |---|---|
 | ![主界面](docs/screenshots/01-main.png) | ![拒答分支](docs/screenshots/02-refuse.png) |
 
+**流程日志（每步的召回条数 / 最高分 / 耗时）**：
+
+![流程日志](docs/screenshots/03-log.png)
+
 > 截图来自线上：<https://policy-qa-1b4s.onrender.com>（免费实例首次冷启动约 40 秒 + 索引重建约 40 秒）
 
 ## 解决什么问题
