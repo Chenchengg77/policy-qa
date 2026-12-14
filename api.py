@@ -71,10 +71,20 @@ def ask(body: AskIn) -> dict:
 
 @app.get("/api/docs")
 def docs() -> dict:
+    """文档列表：带每份文档的切片数（前端展示「向量入库」状态）。"""
+    counts: dict[str, int] = {}
+    if idx.chunks_cache("merged").exists():
+        for c in idx.load_chunks("merged"):
+            counts[c["doc"]] = counts.get(c["doc"], 0) + 1
+
     items = []
-    for p in sorted(config.DOCS_DIR.glob("*.md")):
-        items.append({"name": p.name, "size": p.stat().st_size})
-    return {"total": len(items), "items": items}
+    for p in sorted(config.DOCS_DIR.glob("*.*")):
+        if p.suffix.lower() not in (".md", ".markdown", ".docx", ".pdf"):
+            continue
+        items.append(
+            {"name": p.name, "size": p.stat().st_size, "chunks": counts.get(p.name, 0)}
+        )
+    return {"total": len(items), "total_chunks": sum(counts.values()), "items": items}
 
 
 @app.get("/api/stats")

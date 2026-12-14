@@ -156,8 +156,10 @@
   .k-red .ic{background:#fff;color:#f53f3f}
 
   /* 底部知识库 */
-  .kb{display:flex;gap:20px;padding:12px 20px;align-items:flex-start;flex-wrap:wrap}
-  .kb .col{flex:1 1 30%;min-width:220px}
+  .kb{display:grid;grid-template-columns:340px minmax(300px,1fr) minmax(240px,.85fr);
+    gap:24px;padding:14px 20px;align-items:start}
+  @media (max-width:1100px){ .kb{grid-template-columns:1fr} }
+  .kb .col{min-width:0}
   .kb h3{font-size:13px;margin:0 0 8px;color:var(--muted);font-weight:600}
   .up{display:inline-block;font-size:13px;color:var(--brand);background:var(--brand-weak);
     border:1px dashed #91caff;border-radius:var(--r);padding:6px 12px;cursor:pointer;font-weight:600;margin-bottom:8px}
@@ -165,7 +167,42 @@
   .up.busy{color:var(--muted);background:#f2f3f5;border-color:var(--line);cursor:default}
   .line{font-size:13px;color:var(--body);padding:3px 0;display:flex;justify-content:space-between;gap:10px}
   .line .muted{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .kb .grid2{display:flex;gap:20px;flex-wrap:wrap;flex:2 1 60%}
+  .head-r{display:flex;align-items:center;gap:10px}
+  .ghost{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    border-radius:6px;padding:3px 9px;cursor:pointer;transition:.15s}
+  .ghost:hover{color:var(--brand);border-color:#91caff;background:var(--brand-weak)}
+
+  /* 上传区 */
+  .drop{display:block;border:1px dashed #91caff;border-radius:var(--r);background:var(--brand-weak);
+    padding:12px;text-align:center;cursor:pointer;transition:.15s}
+  .drop:hover,.drop.over{background:#d6e9ff;border-style:solid}
+  .drop .up{display:block;font-size:13px;color:var(--brand);font-weight:600;margin:0}
+  .drop .drop-hint{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .drop.busy{background:#f2f3f5;border-color:var(--line);cursor:default}
+  .kb-count{font-size:13px;color:var(--body);margin:10px 0 4px}
+  .kb-count b{color:var(--ink)}
+
+  /* 文档行 */
+  .doc-list{max-height:132px;overflow:auto;padding-right:4px}
+  .doc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 0;font-size:13px;color:var(--body);max-width:420px}
+  .doc .ext{font-size:10px;font-weight:700;color:#fff;border-radius:4px;padding:1px 5px;flex:none}
+  .ext.md{background:#1677ff}.ext.pdf{background:#f53f3f}.ext.docx{background:#00a870}
+  .doc .doc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .doc .doc-meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* 知识缺口：橙色 */
+  .gap-col h3{color:#d46b08}
+  .gap-col .line{border-bottom:1px dashed #ffe7ba}
+  .gap-col .line b{color:#d46b08}
+  .gap-tip{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
+
+  /* 流程日志 */
+  .log{border-top:1px solid var(--line);padding:8px 16px;font-size:12.5px;color:var(--muted)}
+  .log summary{cursor:pointer;outline:none}
+  .log-list{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}
+  .log-list .row{display:flex;gap:10px}
+  .log-list .k{width:52px;flex:none;color:var(--muted)}
+  .log-list .v{color:var(--body)}
 </style>
 </head>
 <body>
@@ -192,7 +229,7 @@
   <div class="main">
     <!-- 左：对话 -->
     <div class="card chat">
-      <div class="chat-head"><h2>对话</h2><span class="hint">Enter 发送 · Shift+Enter 换行</span></div>
+      <div class="chat-head"><h2>对话</h2><div class="head-r"><span class="hint">Enter 发送 · Shift+Enter 换行</span><button class="ghost" id="reset">重置流程</button></div></div>
       <div class="history" id="history">
         <div class="empty" id="empty">
           <div class="ico">
@@ -262,26 +299,32 @@
             <div class="n-desc">零 token 消耗</div><div class="n-meta">零 token</div><span class="badge">✓</span></div>
         </div>
       </div>
+      <details class="log" id="log">
+        <summary>流程日志（每一步的召回与打分）</summary>
+        <div id="logList" class="log-list">还没有执行记录</div>
+      </details>
     </div>
   </div>
 
   <!-- 底部知识库 -->
   <div class="card kb">
-    <div class="col">
+    <div class="col up-col">
       <h3>知识库</h3>
-      <label class="up">＋ 上传制度文档（.md / .docx / .pdf）<input id="file" type="file" accept=".md,.markdown,.docx,.pdf" hidden /></label>
+      <label class="drop" id="drop">
+        <span class="up">上传制度文档（md / pdf / docx）</span>
+        <span class="drop-hint">或把文件拖到这里</span>
+        <input id="file" type="file" accept=".md,.markdown,.docx,.pdf" hidden />
+      </label>
+      <div class="kb-count" id="kbCount">加载中…</div>
       <div id="upMsg" class="line muted" style="display:none"></div>
-      <div id="docs"><div class="line muted">加载中…</div></div>
     </div>
-    <div class="grid2">
-      <div class="col">
-        <h3>文档列表</h3>
-        <div id="docList"><div class="line muted">加载中…</div></div>
-      </div>
-      <div class="col">
-        <h3>知识缺口（未命中问题）</h3>
-        <div id="stats"><div class="line muted">加载中…</div></div>
-      </div>
+    <div class="col">
+      <h3>文档列表</h3>
+      <div id="docList" class="doc-list"><div class="line muted">加载中…</div></div>
+    </div>
+    <div class="col gap-col">
+      <h3>知识缺口（未命中问题）</h3>
+      <div id="stats"><div class="line muted">加载中…</div></div>
     </div>
   </div>
 </div>
@@ -321,9 +364,20 @@ function resetCanvas(){
   setState("执行中", "busy");
 }
 
+let pendingEl = null;
+const LOG = [];
 function setStage(d){
   const node = $("n-" + d.stage); if (!node) return;
   const meta = node.querySelector(".n-meta");
+  if (d.status === "start" && pendingEl) {
+    const t = pendingEl.querySelector(".body-text");
+    if (t) t.textContent = d.stage === "recall" ? "正在检索知识库…"
+      : d.stage === "generate" ? "正在生成回答…" : "处理中…";
+  }
+  if (d.status !== "start") {
+    LOG.push({ stage: d.stage, meta: d.meta || "", ms: d.ms || 0 });
+    renderLog();
+  }
   if (d.status === "start") {
     node.dataset.state = "active";
     const fin = EDGE_IN[d.stage];
@@ -367,10 +421,14 @@ function addAnswer(d){
 }
 
 let es = null;
+let running = false;
 function ask(){
+  if (running) return;                       // 防抖：执行中忽略重复触发
   const q = $("q").value.trim();
   if (!q) return;
+  running = true;
   if (es) { es.close(); es = null; }
+  LOG.length = 0; renderLog();
   $("empty").style.display = "none";
   resetCanvas();
   const inNode = $("n-input");
@@ -384,7 +442,8 @@ function ask(){
 
   const pending = document.createElement("div");
   pending.className = "msg-a";
-  pending.innerHTML = `<div class="body-text" style="color:#9a968c">正在检索并生成…</div>`;
+  pending.innerHTML = `<div class="body-text" style="color:#86909c">正在检索知识库…</div>`;
+  pendingEl = pending;
   $("history").appendChild(pending);
   $("history").scrollTop = $("history").scrollHeight;
 
@@ -405,22 +464,34 @@ function ask(){
       ["generate","answer"].forEach(s => { const n = $("n-" + s); if (n) n.dataset.state = "skip"; });
     }
     es.close(); es = null;
+    running = false; pendingEl = null;
     $("go").disabled = false; $("go").classList.remove("loading"); $("goText").textContent = "提问";
     loadStats();
   });
   es.addEventListener("error", () => {
     if (es) { es.close(); es = null; }
-    pending.remove();
+    running = false; pendingEl = null;
+    if (pending && pending.parentNode) {
+      pending.innerHTML = `<div class="body-text" style="color:#f53f3f">连接中断或服务异常，请稍后重试。</div>`;
+    }
     $("go").disabled = false; $("go").classList.remove("loading"); $("goText").textContent = "提问";
-    setState("连接中断", "idle"); $("live").classList.remove("on");
+    setState("出错", "idle"); $("live").classList.remove("on");
   });
 }
 
 async function loadDocs(){
   const d = await (await fetch("/api/docs")).json();
-  $("docs").innerHTML = `<div class="line"><span>制度文档</span><b>${d.total} 份</b></div>`;
-  $("docList").innerHTML = d.items.slice(0, 6)
-    .map(x => `<div class="line"><span class="muted">${esc(x.name)}</span></div>`).join("");
+  $("kbCount").innerHTML = `共 <b>${d.total}</b> 份制度文档 · <b>${d.total_chunks}</b> 个切片（已入向量库）`;
+  const extOf = (n) => {
+    const e = n.split(".").pop().toLowerCase();
+    return e === "markdown" ? "md" : e;
+  };
+  $("docList").innerHTML = d.items.map(x => `
+    <div class="doc">
+      <span class="ext ${extOf(x.name)}">${extOf(x.name).toUpperCase()}</span>
+      <span class="doc-name" title="${esc(x.name)}">${esc(x.name.replace(/\.[^.]+$/, ""))}</span>
+      <span class="doc-meta">${x.chunks} 片</span>
+    </div>`).join("");
 }
 
 async function loadStats(){
@@ -432,11 +503,9 @@ async function loadStats(){
       : `<div class="line muted">暂无未命中问题</div>`);
 }
 
-$("file").onchange = async (e) => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  const label = document.querySelector(".up"), msg = $("upMsg");
-  label.classList.add("busy"); label.textContent = "重建索引中…";
+async function uploadFile(f) {
+  const label = document.querySelector(".drop"), msg = $("upMsg");
+  label.classList.add("busy"); label.querySelector(".up").textContent = "重建索引中…";
   msg.style.display = "block"; msg.textContent = `解析并重建索引（约 20~40 秒）：${f.name}`;
   try {
     const fd = new FormData(); fd.append("file", f);
@@ -448,10 +517,55 @@ $("file").onchange = async (e) => {
   } catch (err) {
     msg.textContent = "上传失败：" + err.message;
   } finally {
-    label.classList.remove("busy"); label.textContent = "＋ 上传制度文档（.md / .docx / .pdf）";
-    e.target.value = "";
+    label.classList.remove("busy"); label.querySelector(".up").textContent = "上传制度文档（md / pdf / docx）";
   }
+}
+
+$("file").onchange = (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (f) uploadFile(f);
+  e.target.value = "";
 };
+
+function renderLog(){
+  const box = $("logList");
+  if (!LOG.length) { box.textContent = "还没有执行记录"; return; }
+  const NAME = {input:"输入",recall:"召回",fuse:"融合",rerank:"精排",guard:"护栏",generate:"生成",answer:"答案",refuse:"拒答"};
+  box.innerHTML = LOG.map(x => `<div class="row"><span class="k">${NAME[x.stage] || x.stage}</span>
+    <span class="v">${esc(x.meta)}${x.ms ? ` · ${x.ms}ms` : ""}</span></div>`).join("");
+}
+
+$("reset").onclick = () => {
+  if (es) { es.close(); es = null; }
+  running = false; pendingEl = null;
+  $("history").innerHTML = `<div class="empty" id="empty">
+    <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 8h8M8 12h6"/>
+    </svg></div>
+    <div class="t">输入制度相关问题</div>
+    <div class="s">系统会通过 RAG 检索知识库，<br />并在右侧展示完整的执行链路。</div></div>`;
+  resetCanvas();
+  ORDER.forEach(s => { const n = $("n-" + s); if (n) n.dataset.state = "idle"; });
+  $("n-input").querySelector(".n-meta").style.display = "none";
+  $("totalMs").textContent = "—"; $("tokens").textContent = "—"; $("branch").textContent = "—";
+  setState("待机", "idle"); $("live").classList.remove("on"); $("liveText").textContent = "待机";
+  LOG.length = 0; renderLog();
+  $("q").value = ""; $("q").focus();
+};
+
+// 拖拽上传
+const drop = $("drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, (e) => {
+  e.preventDefault(); drop.classList.add("over");
+}));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, (e) => {
+  e.preventDefault(); drop.classList.remove("over");
+}));
+drop.addEventListener("drop", (e) => {
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) uploadFile(f);
+});
 
 loadDocs(); loadStats();
 const preset = new URLSearchParams(location.search).get("q");
