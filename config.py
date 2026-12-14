@@ -12,7 +12,8 @@ DOCS_DIR = DATA_DIR / "docs"
 CHROMA_DIR = DATA_DIR / "chroma"
 GOLD_DIR = DATA_DIR / "gold"
 
-# 注意：环境变量常被误带换行/空格（粘贴时复制了行尾），这里统一 strip，避免\n# "Invalid header value b'...\n'" 这类启动崩溃。\nDEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "").strip()
+# 环境变量常被误带换行/空格（粘贴 key 时复制了行尾），统一 strip，避免启动崩溃
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "").strip()
 DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").strip()
 MODEL = os.getenv("MODEL", "deepseek-chat").strip()
 
