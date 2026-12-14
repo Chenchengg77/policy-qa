@@ -4,6 +4,7 @@ from __future__ import annotations
 from openai import OpenAI
 
 import config
+from src.tracing import traceable
 from src.guard import REFUSAL, RERANK_MIN, check_scope
 from src.retrieve import Retriever
 
@@ -26,6 +27,11 @@ def build_context(hits: list[dict]) -> str:
     return "\n\n".join(lines)
 
 
+def _trim_inputs(kwargs: dict) -> dict:
+    return {"question": kwargs.get("question", "")}
+
+
+@traceable(name="qa.answer", run_type="chain", process_inputs=_trim_inputs)
 def answer(question: str, retriever: Retriever, client: OpenAI | None = None, k: int = 5) -> dict:
     hits = retriever.search(question, k=k)
     ok, why = check_scope(hits)

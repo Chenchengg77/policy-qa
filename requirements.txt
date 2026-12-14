@@ -8,3 +8,4 @@ pypdf
 python-multipart
 python-dotenv
 pytest
+langsmith

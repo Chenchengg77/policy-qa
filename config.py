@@ -21,3 +21,7 @@ EMBEDDING_API_KEY = os.getenv("EMBEDDING_API_KEY", "").strip()
 EMBEDDING_BASE_URL = os.getenv("EMBEDDING_BASE_URL", "").strip()
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3").strip()
 RERANK_MODEL = os.getenv("RERANK_MODEL", "BAAI/bge-reranker-v2-m3").strip()
+# LangSmith 追踪（可选）：不配 key 则不启用
+LANGCHAIN_API_KEY = os.getenv("LANGCHAIN_API_KEY", "").strip()
+LANGCHAIN_PROJECT = os.getenv("LANGCHAIN_PROJECT", "policy-qa").strip()
+LANGCHAIN_TRACING_V2 = os.getenv("LANGCHAIN_TRACING_V2", "").strip()

@@ -9,6 +9,7 @@ import urllib.error
 import urllib.request
 
 import config
+from src.tracing import traceable
 
 _CACHE: dict[str, list[float]] = {}
 
@@ -48,6 +49,7 @@ def _key(text: str) -> str:
     return hashlib.sha1(f"{config.EMBEDDING_MODEL}:{text}".encode()).hexdigest()
 
 
+@traceable(name="embed.encode", run_type="embedding")
 def encode(texts: list[str]) -> list[list[float]]:
     """批量编码；命中缓存的直接复用，只请求新增文本。"""
     if not enabled():
@@ -79,6 +81,7 @@ def cosine(a: list[float], b: list[float]) -> float:
         return 0.0
     return sum(x * y for x, y in zip(a, b)) / (sa * sb)
 
+@traceable(name="embed.rerank", run_type="retriever")
 def rerank(query: str, docs: list[dict], top_n: int = 5) -> list[dict] | None:
     """交叉编码器重排：把 query 和文档一起喂给模型打分。失败返回 None（调用方降级）。"""
     if not docs or not enabled():
