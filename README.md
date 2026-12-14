@@ -4,8 +4,9 @@
 
 | 项 | 说明 |
 |---|---|
+| **在线体验** | <https://policy-qa-1b4s.onrender.com>（免费实例，首次冷启动约 40 秒 + 索引重建约 40 秒） |
 | 技术栈 | Python / FastAPI / Chroma / BM25 / bge-m3 / bge-reranker / Docker Compose |
-| 文档 | 20 份合成制度文档（约 2.4 万字） |
+| 文档 | 22 份合成制度文档（含 1 份 PDF） / 63 个切片 |
 | 评测 | 120 条金标（易 80 / 难 40） |
 
 ## 解决什么问题
@@ -110,4 +111,4 @@ python scripts/chunk_stats.py   # 分块统计
 - [x] 120 条金标 + 四策略消融
 - [x] HTTP 接口 + 单页前端
 - [ ] Docker Compose 验证
-- [ ] 部署上线
+- [x] 部署上线（Render 新加坡）
