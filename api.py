@@ -23,6 +23,7 @@ from src.parse import parse
 from src.guard import check_scope
 from src.qa import answer, make_client
 from src.retrieve import Retriever
+from src.tracing import TRACING_ENABLED, set_tracing
 
 app = FastAPI(title="企业制度问答助手", version="0.1.0")
 
@@ -52,6 +53,8 @@ _index_error: str = ""
 def _warm_up() -> None:
     """后台建索引：先把端口绑上，再慢慢准备知识库。"""
     global _retriever, _index_error
+    # 建索引会一次性 embed 几十个 chunk，临时关掉追踪，避免 trace 被淹没
+    set_tracing(False)
     try:
         _ensure_index()
         _retriever = Retriever("merged")
@@ -60,10 +63,16 @@ def _warm_up() -> None:
         _index_error = str(e)
         print(f"[startup] 索引重建失败：{e}")
     finally:
+        set_tracing(True)
         _index_ready.set()
 
 
 threading.Thread(target=_warm_up, daemon=True).start()
+
+print(
+    "[startup] LangSmith 追踪："
+    + (f"开启（项目 {config.LANGCHAIN_PROJECT}）" if TRACING_ENABLED else "关闭（未配置 key）")
+)
 
 _client = make_client()
 
@@ -227,7 +236,11 @@ def _ingest(name: str, data: bytes) -> dict:
         for f in sorted(config.DOCS_DIR.glob("*.*")):
             if f.suffix.lower() in (".md", ".markdown", ".docx", ".pdf"):
                 all_chunks += chunk_structure_merged(parse(f), f.name)
-        total = idx.build(all_chunks, "merged")
+        set_tracing(False)          # 重建索引的 embedding 也上报，先关掉
+        try:
+            total = idx.build(all_chunks, "merged")
+        finally:
+            set_tracing(True)
     except Exception as e:  # noqa: BLE001
         dst.unlink(missing_ok=True)
         raise ValueError(str(e)) from e
